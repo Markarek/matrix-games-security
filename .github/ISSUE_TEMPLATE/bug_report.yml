@@ -1,0 +1,22 @@
+name: Ошибка программы
+description: Проблема запуска, расчёта или интерфейса
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия программы и Windows
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги и исходные данные
+      description: Укажите раздел и последовательность действий; при необходимости приложите JSON.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Ожидаемый и фактический результат
+    validations:
+      required: true

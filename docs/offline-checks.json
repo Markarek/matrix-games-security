@@ -1,0 +1,17 @@
+{
+  "version": "0.6.0",
+  "passed": true,
+  "method": "Network disabled in Electron session and browser context; cache cleared before page reload",
+  "checks": [
+    "Cold reload and LP computation work with network disabled and cache cleared; header shows version only",
+    "Game round and random outcome work offline",
+    "Seeded simulation and sensitivity re-solving work offline",
+    "1001-plan budget game works offline",
+    "Local JSON export and import work offline",
+    "Original solver works offline",
+    "Embedded reference material works offline; bibliography has no external hyperlinks",
+    "New external browser windows are denied"
+  ],
+  "outboundWebRequests": [],
+  "uncaughtErrors": []
+}

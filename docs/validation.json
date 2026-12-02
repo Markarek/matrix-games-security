@@ -1,0 +1,37 @@
+{
+  "version": "0.6.0",
+  "date": "2026-12-02",
+  "unitTests": {
+    "passed": 22,
+    "failed": 0
+  },
+  "uiChecks": {
+    "passed": 19,
+    "failed": 0
+  },
+  "offlineChecks": {
+    "passed": 8,
+    "outboundRequests": 0
+  },
+  "portable": {
+    "date": "2026-12-02",
+    "portableStarted": true,
+    "cyberValue": 66.66666666666667,
+    "budgetInvestments": [
+      30,
+      0,
+      50,
+      20
+    ],
+    "version": "0.6.0",
+    "debugging": "loopback only; testing process closed after check"
+  },
+  "runtimeDependencies": {
+    "highs": "MIT",
+    "react": "MIT",
+    "react-dom": "MIT",
+    "scheduler": "MIT"
+  },
+  "codeSigned": false,
+  "limits": "Synthetic data; no real-world security product effectiveness was measured."
+}

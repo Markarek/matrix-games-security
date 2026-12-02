@@ -1,0 +1,20 @@
+Matrix Games Security 0.6.0 — third-party notices
+
+Application source: MIT, Copyright (c) 2026 Markarek. See LICENSE.
+
+HiGHS JavaScript / WebAssembly package (highs 1.16.0): MIT.
+Copyright (c) 2023 highs-js; Copyright (c) 2026 HiGHS.
+https://github.com/lovasoa/highs-js
+Preserved license: third_party/highs/LICENSE.
+The embedded WebAssembly solver executes locally. No solver service is used.
+
+React, React DOM, Scheduler: MIT.
+https://github.com/facebook/react
+Preserved licenses: third_party/react/, third_party/react-dom/, third_party/scheduler/.
+
+Electron/Chromium runtime: bundled notices are distributed with Electron as
+LICENSE.electron.txt and LICENSES.chromium.html. Electron itself uses MIT.
+Build-only dependencies and exact versions are recorded in package-lock.json.
+
+Version 0.6.0 contains no GLPK.js runtime or vendored GLPK source.
+Earlier private test packages used GLPK.js; they are not included in this repository or release.

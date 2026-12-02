@@ -1,0 +1,76 @@
+{
+  "name": "matrix-games-security",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "test": "node --test tests/*.test.mjs",
+    "build": "tsc -b && vite build",
+    "package:win": "npm run build && electron-builder --win portable --x64"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "ru.matrixgames.desktop",
+    "productName": "Матричные игры",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "portable"
+      ],
+      "artifactName": "MatrixGames-${version}.exe"
+    },
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.txt",
+        "to": "THIRD_PARTY_NOTICES.txt"
+      },
+      {
+        "from": "third_party",
+        "to": "third_party"
+      }
+    ]
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "highs": "1.16.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "concurrently": "^9.2.1",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.9.2",
+    "vite": "^6.3.5",
+    "wait-on": "^8.0.4"
+  },
+  "description": "Учебная система матричных игр и поддержки решений по защите веб-приложения",
+  "author": "Markarek",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Markarek/matrix-games-security.git"
+  },
+  "homepage": "https://github.com/Markarek/matrix-games-security#readme",
+  "bugs": {
+    "url": "https://github.com/Markarek/matrix-games-security/issues"
+  }
+}

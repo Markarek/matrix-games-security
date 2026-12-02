@@ -1,0 +1,69 @@
+import { APP_VERSION } from './version';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { budgetThreats, chooseFixedPlan, defaultBudget, generatePlans, solveLossMatrix, type BudgetInput, type BudgetPlan, type LossSolution } from './security';
+import { Certificate, Metric, NumberField, download, downloadReport, f, pct, readJson } from './ui';
+
+type Result = { input: BudgetInput; plans: BudgetPlan[]; fixed: ReturnType<typeof chooseFixedPlan>; mixed: LossSolution };
+export default function BudgetView() {
+  const [input, setInput] = useState<BudgetInput>(() => structuredClone(defaultBudget));
+  const [result, setResult] = useState<Result | null>(null);
+  const [error, setError] = useState('');
+  const [fileError, setFileError] = useState('');
+  const [page, setPage] = useState(0);
+  const [comparison, setComparison] = useState<{ budget: number; plans: number; plan: BudgetPlan }[] | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    let active = true;
+    setResult(null); setError(''); setPage(0); setComparison(null);
+    const timer = setTimeout(() => {
+      try {
+        const plans = generatePlans(input);
+        const fixed = chooseFixedPlan(plans);
+        solveLossMatrix(plans.map((p) => p.loss)).then((mixed) => {
+          if (active) setResult({ input, plans, fixed, mixed });
+        }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : 'Ошибка решателя'); });
+      } catch (e) { if (active) setError(e instanceof Error ? e.message : 'Ошибка данных'); }
+    }, 100);
+    return () => { active = false; clearTimeout(timer); };
+  }, [input]);
+  const visible = result?.input === input ? result : null;
+  const ordered = useMemo(() => visible ? visible.plans.map((p, index) => ({ ...p, index })).sort((a, b) => a.worst - b.worst || a.cost - b.cost || a.index - b.index) : [], [visible]);
+  function change(field: 'initial' | 'efficiency' | 'minimum', index: number, value: number) {
+    setInput((a) => ({ ...a, [field]: a[field].map((v, i) => i === index ? value : v) }));
+  }
+  function data() {
+    return { schema: 'matrixgames-budget-v1', version: APP_VERSION, input, criterion: 'minimax-fixed-plan; cost tie-break', assumptions: ['Одна угроза за эпизод; исходный ожидаемый ущерб уже включает вероятность успеха', 'Независимые делимые вложения с фиксированным шагом; линейный учебный эффект до нуля', 'Обязательные минимумы округляются вверх до шага; неполное расходование допустимо', 'Общие меры и несовместимость мер не моделируются'], fixed: visible?.fixed, mixedValue: visible?.mixed.value, certificate: visible?.mixed.raw.certificate, plans: visible?.plans, comparison };
+  }
+  async function importFile(file?: File) {
+    if (!file) return;
+    try {
+      const raw = await readJson(file) as { schema?: unknown; input?: BudgetInput };
+      if (raw.schema !== 'matrixgames-budget-v1' || !raw.input || !Array.isArray(raw.input.initial) || !Array.isArray(raw.input.efficiency) || !Array.isArray(raw.input.minimum)) throw new Error('Нужен файл сценария matrixgames-budget-v1.');
+      generatePlans(raw.input); setInput(raw.input); setFileError('');
+    } catch (e) { setFileError(e instanceof Error ? e.message : 'Ошибка импорта'); }
+  }
+  function report() {
+    if (!visible) return;
+    const p = visible.fixed.plan;
+    downloadReport('Выбор фиксированного плана защиты', [
+      { title: 'Постановка', text: `Бюджет ${f(input.budget)} тыс. руб.; шаг ${f(input.step)} тыс. руб. Допустимых планов ${visible.plans.length}. Перебраны все сочетания кратных шагу неотрицательных вложений с суммой не больше бюджета и обязательными минимумами. Критерий: минимальный максимум остаточного ущерба, при равенстве — меньшая стоимость.` },
+      { title: 'Рекомендация для разовой закупки', headers: ['Угроза', 'Исходный ожидаемый ущерб', 'Коэффициент', 'Обязательный минимум', 'Вложения', 'Остаточный ущерб'], rows: budgetThreats.map((t, i) => [t, input.initial[i], input.efficiency[i], input.minimum[i], p.investments[i], p.loss[i]]) },
+      { title: 'Итог', text: `Стоимость ${f(p.cost)}; остаток бюджета ${f(input.budget - p.cost)}; максимальный ожидаемый ущерб ${f(p.worst)} тыс. руб. Выбран план ${visible.fixed.index + 1}; планов с таким же максимумом и минимальной стоимостью: ${visible.fixed.tied}. Смешанная цена ${f(visible.mixed.value)} показана справочно и не используется как рекомендация закупки.` },
+      { title: 'Ограничения модели', text: 'Числа условны. Остаточный ущерб L_j(x)=max(0,L_j−e_jx_j). Линейная эффективность не является эмпирическим законом. Меры, влияющие на несколько угроз, неделимые закупки и несовместимость мер требуют другой модели допустимых планов. Нулевые дополнительные вложения не означают отмену базовой защиты.' },
+      { title: 'Сертификат смешанного решения', text: `Нижняя граница ${f(visible.mixed.lower, 8)}; верхняя ${f(visible.mixed.upper, 8)}; разрыв ${visible.mixed.raw.certificate.gap}. Точный перебор подтверждает оптимальность фиксированного плана на выбранной сетке.` },
+    ], data());
+  }
+  return <div className="workspace">
+    <div className="page-heading"><div><span className="eyebrow">Сценарий из вашей работы</span><h1>Бюджет защиты</h1><p>Сформируйте допустимые планы и выберите фиксированную закупку по минимаксу.</p></div><span className="model-badge">Полный перебор · до 5000 планов</span></div>
+    <div className="toolbar"><div className="button-group"><button className="button" onClick={() => setInput(structuredClone(defaultBudget))}>Пример из документа</button><button className="button" onClick={() => fileInput.current?.click()}>Открыть JSON</button></div><div className="button-group"><button className="button" disabled={!visible} onClick={() => download('MatrixGames-бюджет.json', JSON.stringify(data(), null, 2))}>Сохранить JSON</button><button className="button primary" disabled={!visible} onClick={report}>Отчёт</button></div><input hidden type="file" accept=".json,application/json" ref={fileInput} onChange={(e) => { void importFile(e.target.files?.[0]); e.target.value = ''; }} /></div>
+    <section className="panel"><div className="panel-title"><div><span className="eyebrow">Параметры расчёта</span><h2>Ограничения и эффективность</h2></div><div className="budget-parameters"><NumberField label="Бюджет, тыс. руб." value={input.budget} max={10000} onChange={(v) => setInput((a) => ({ ...a, budget: v }))} /><NumberField label="Шаг вложений, тыс. руб." value={input.step} min={0.01} max={10000} onChange={(v) => setInput((a) => ({ ...a, step: v }))} /></div></div><div className="table-scroll"><table className="data-table probability-table"><caption>Остаточный ущерб = max(0, исходный ожидаемый ущерб − коэффициент × вложения)</caption><thead><tr><th>Направление</th><th>Исходный ущерб, тыс. руб.</th><th>Эффект: снижение ущерба / вложения</th><th>Обязательные вложения, тыс. руб.</th></tr></thead><tbody>{budgetThreats.map((t, i) => <tr key={t}><th>{t}</th>{(['initial', 'efficiency', 'minimum'] as const).map((field) => <td key={field}><input aria-label={`${t}: ${field === 'initial' ? 'исходный ущерб' : field === 'efficiency' ? 'эффективность' : 'обязательный минимум'}`} type="number" min="0" step="any" value={Number.isFinite(input[field][i]) ? input[field][i] : ''} onChange={(e) => change(field, i, e.target.valueAsNumber)} /></td>)}</tr>)}</tbody></table></div><p className="fine-print">Все оценки учебные. Исходный ущерб уже учитывает вероятность успеха: повторно умножать его на вероятность нельзя. Обязательные минимумы округляются вверх до шага. Разрешено оставить часть бюджета неизрасходованной.</p></section>
+    {(error || fileError) && <p className="error" role="alert">{error || fileError}</p>}
+    {!visible && !error && <p className="loading" role="status">Формируем планы и решаем полную матрицу…</p>}
+    {visible && <>
+      <div className="metrics"><Metric accent label="Максимальный остаточный ущерб" value={f(visible.fixed.plan.worst)} note="тыс. руб. за эпизод при фиксированной закупке" /><Metric label="Стоимость выбранного плана" value={f(visible.fixed.plan.cost)} note="тыс. руб.; второй критерий при равном ущербе" /><Metric label="Остаток бюджета" value={f(input.budget - visible.fixed.plan.cost)} note="тыс. руб., доступных для других задач" /><Metric label="Размер полной матрицы" value={`${visible.plans.length} × 4`} note="все допустимые планы × четыре угрозы" /></div>
+      <div className="content-grid"><section className="panel"><span className="eyebrow">Рекомендуемый фиксированный план</span><h2>Распределение средств</h2><div className="allocation-list">{budgetThreats.map((t, i) => <div key={t}><span>{t}</span><div className="allocation-track"><i style={{ width: `${input.budget ? visible.fixed.plan.investments[i] / input.budget * 100 : 0}%` }} /></div><b>{f(visible.fixed.plan.investments[i])}</b><small>ущерб: {f(visible.fixed.plan.loss[i])}</small></div>)}</div><p className="interpretation">Выбран один целый план для закупки. При равном максимуме ущерба выбирается меньшая стоимость. Равноценных по двум критериям планов: {visible.fixed.tied}. Нулевые дополнительные вложения сохраняют базовую защиту.</p></section><aside className="panel"><span className="eyebrow">Теория матричной игры</span><h2>Закупка и смешанная стратегия</h2><dl className="compact-facts"><div><dt>Нижняя чистая цена</dt><dd>{f(visible.mixed.pureLower)}</dd></div><div><dt>Верхняя чистая цена</dt><dd>{f(visible.mixed.pureUpper)}</dd></div><div><dt>Смешанная цена</dt><dd>{f(visible.mixed.value)}</dd></div><div><dt>Седловых точек</dt><dd>{visible.mixed.saddlePoints.length}</dd></div></dl><p>Смешанная цена относится к скрытому случайному выбору целого плана. В разовой закупке используется фиксированный минимакс. Даже если цены совпадают, это разные критерии.</p><details><summary>Ненулевые вероятности планов</summary>{visible.mixed.defender.map((p, i) => p > 1e-7 ? <p key={i}>План {i + 1}: {pct(p)} · ({visible.plans[i].investments.map((v) => f(v)).join(' / ')})</p> : null)}</details><Certificate solution={visible.mixed} /></aside></div>
+      <section className="panel"><div className="panel-title"><div><span className="eyebrow">Полная платёжная матрица</span><h2>Планы и остаточные потери</h2></div><span className="unit">сортировка: ущерб, затем стоимость</span></div><div className="table-scroll"><table className="data-table"><thead><tr><th>План</th><th>Вложения: SQL / XSS / DDoS / пароль</th><th>Стоимость</th>{budgetThreats.map((t) => <th key={t}>{t}</th>)}<th>Максимум</th></tr></thead><tbody>{ordered.slice(page * 20, page * 20 + 20).map((p) => <tr key={p.index} className={p.index === visible.fixed.index ? 'recommended' : ''}><th>{p.index + 1}{p.index === visible.fixed.index ? ' · выбран' : ''}</th><td>{p.investments.map((v) => f(v)).join(' / ')}</td><td>{f(p.cost)}</td>{p.loss.map((v, j) => <td key={j}>{f(v)}</td>)}<td>{f(p.worst)}</td></tr>)}</tbody></table></div><div className="table-pagination"><span>Страница {page + 1} из {Math.ceil(ordered.length / 20)} · {ordered.length} планов</span><div className="button-group"><button className="button" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>Назад</button><button className="button" disabled={(page + 1) * 20 >= ordered.length} onClick={() => setPage((p) => p + 1)}>Далее</button><button className="button" onClick={() => download('MatrixGames-матрица.csv', '\uFEFF' + ['План;SQL-вложения;XSS-вложения;DDoS-вложения;Пароль-вложения;Стоимость;SQL-ущерб;XSS-ущерб;DDoS-ущерб;Пароль-ущерб;Максимум', ...visible.plans.map((p, i) => [i + 1, ...p.investments, p.cost, ...p.loss, p.worst].map((n) => String(n).replace('.', ',')).join(';'))].join('\r\n'), 'text/csv;charset=utf-8')}>Вся матрица CSV</button></div></div></section>
+      <section className="panel"><div className="panel-title"><div><h2>Влияние бюджета на рекомендацию</h2><p>Точный перебор для бюджетов 80, 100 и 120 тыс. руб. Остальные текущие параметры сохраняются.</p></div><button className="button" onClick={() => { try { setComparison([80, 100, 120].map((budget) => { const plans = generatePlans({ ...input, budget }); return { budget, plans: plans.length, plan: chooseFixedPlan(plans).plan }; })); setFileError(''); } catch (e) { setFileError(e instanceof Error ? e.message : 'Ошибка сравнения'); } }}>Сравнить три бюджета</button></div>{comparison && <div className="table-scroll"><table className="data-table"><thead><tr><th>Бюджет</th><th>Планов</th><th>Вложения по направлениям</th><th>Стоимость</th><th>Остаток</th><th>Макс. ущерб</th></tr></thead><tbody>{comparison.map((r) => <tr key={r.budget}><td>{r.budget}</td><td>{r.plans}</td><td>{r.plan.investments.join(' / ')}</td><td>{f(r.plan.cost)}</td><td>{f(r.budget - r.plan.cost)}</td><td>{f(r.plan.worst)}</td></tr>)}</tbody></table></div>}</section>
+    </>}
+  </div>;
+}

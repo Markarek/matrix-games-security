@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "Initial LP calculation renders 66.67 with no browser exception",
+    "Invalid probability hides previous solution",
+    "Numerical certificate is available",
+    "Operational JSON round trip restores matrix and result",
+    "Attack is committed first and round reveals model outcome",
+    "Seeded experiment reproduces identical results",
+    "Sensitivity re-solves three impact scenarios",
+    "HTML report escapes user-controlled text",
+    "Full 1001-plan budget scenario renders document optimum",
+    "Budget edit recalculates 80/70/150 scenario",
+    "Budget JSON round trip restores original input",
+    "CSV export contains every plan",
+    "Budget comparison shows all three scenario counts",
+    "Enumeration guard prevents excessive plans and stale results",
+    "Zero-budget scenario is handled",
+    "Original coordinated-team solver remains operational",
+    "Defense guide distinguishes proposed rubric and source-backed claims",
+    "800px window has no page-level horizontal overflow",
+    "No uncaught browser errors or failed requests"
+  ],
+  "errors": [],
+  "network": []
+}
