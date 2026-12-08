@@ -21,12 +21,12 @@
     "Zero-budget scenario is handled",
     "Infeasible neighboring budget preserves the other comparison results",
     "Original coordinated-team solver remains operational",
-    "Defense guide distinguishes proposed rubric and source-backed claims",
+    "Defense tab and its content are removed; exactly three navigation modes remain",
     "800px window has no page-level horizontal overflow",
     "No uncaught browser errors or failed requests"
   ],
   "errors": [],
   "network": [],
-  "version": "0.7.1",
+  "version": "0.7.2",
   "date": "2026-12-08"
 }

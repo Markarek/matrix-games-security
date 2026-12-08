@@ -30,7 +30,7 @@ const {version}=require('../package.json');
   checks.push('DOCX report is generated offline and uses a native save dialog with a Word filename');
   await page.locator('.workspace:visible input[type=file]').setInputFiles(saved);await page.getByRole('heading',{name:'Распределение средств',exact:true}).waitFor();checks.push('Local JSON export and import work offline');
   await page.getByRole('button',{name:'Общий решатель',exact:true}).click();await page.getByRole('button',{name:'Загрузить контрольный пример',exact:true}).click();await page.locator('.answer-main strong').waitFor();assert.equal(await page.locator('.answer-main strong').innerText(),'13');checks.push('Original solver works offline');
-  await page.getByRole('button',{name:'Для защиты',exact:true}).click();assert.equal(await page.locator('a[href^="http"]').count(),0);assert.ok((await page.locator('.source-list').innerText()).includes('NIST'));checks.push('Embedded reference material works offline; bibliography has no external hyperlinks');
+  assert.deepEqual(await page.getByRole('navigation',{name:'Режимы программы'}).getByRole('button').allTextContents(),['Бюджет защиты','Киберигра','Общий решатель']);assert.equal(await page.getByRole('button',{name:'Для защиты',exact:true}).count(),0);checks.push('Only three modes remain and the removed defense tab is absent offline');
   const windowsBefore=await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().length);
   await page.evaluate(()=>window.open('https://example.com'));assert.equal(await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().length),windowsBefore);checks.push('New external browser windows are denied');
   assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);

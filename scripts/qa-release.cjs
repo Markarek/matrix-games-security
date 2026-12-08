@@ -38,7 +38,7 @@ const {version}=require('../package.json');
   await page.getByRole('button',{name:'Сохранить JSON',exact:true}).click();
   for(let n=0;n<50;n++){try{const d=JSON.parse(await fs.readFile(saved,'utf8'));assert.equal(d.plans.length,1001);break;}catch(e){if(n===49)throw e;await new Promise(r=>setTimeout(r,100));}}
   checks.push('Packaged app exports all 1001 plans with production CSP');
-  await page.getByRole('button',{name:'Для защиты',exact:true}).click();assert.equal(await page.locator('a[href^="http"]').count(),0);assert.ok((await page.locator('.source-list').innerText()).includes('observabilityAAMAS11.pdf'));checks.push('Sources are plain local text; no external links');
+  assert.equal(await page.getByRole('button',{name:'Для защиты',exact:true}).count(),0);assert.equal(await page.getByRole('navigation',{name:'Режимы программы'}).getByRole('button').count(),3);checks.push('Packaged application contains exactly three navigation modes and no defense tab');
   await page.getByRole('button',{name:'Киберигра',exact:true}).click();await page.getByRole('button',{name:'Модель и решение',exact:true}).click();
   await page.screenshot({path:path.join(root,'final-packaged-preview.png'),fullPage:true});assert.deepEqual(errors,[]);
  }finally{await app.close();}

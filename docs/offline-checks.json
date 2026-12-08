@@ -1,5 +1,5 @@
 {
-  "version": "0.7.1",
+  "version": "0.7.2",
   "passed": true,
   "method": "Network disabled in Electron session and browser context; cache cleared before page reload",
   "checks": [
@@ -10,7 +10,7 @@
     "DOCX report is generated offline and uses a native save dialog with a Word filename",
     "Local JSON export and import work offline",
     "Original solver works offline",
-    "Embedded reference material works offline; bibliography has no external hyperlinks",
+    "Only three modes remain and the removed defense tab is absent offline",
     "New external browser windows are denied"
   ],
   "outboundWebRequests": [],

@@ -10,7 +10,7 @@
     "Manual game uses crypto RNG and reveals a round in packaged app",
     "Packaged app solves full 1001 by 4 budget game",
     "Packaged app exports all 1001 plans with production CSP",
-    "Sources are plain local text; no external links",
+    "Packaged application contains exactly three navigation modes and no defense tab",
     "Standalone portable EXE starts, unpacks and calculates cyber and budget scenarios correctly"
   ],
   "passed": true,
