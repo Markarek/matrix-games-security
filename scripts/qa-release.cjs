@@ -7,7 +7,9 @@ const {version}=require('../package.json');
  const app=await electron.launch({executablePath:path.join(project,'release','win-unpacked','Матричные игры.exe'),timeout:30000});
  try{
   const page=await app.firstWindow();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.waitForFunction(()=>document.querySelector('.workspace .metric.accent strong')?.textContent==='66,67');
+  await page.locator('.workspace:visible .decision-summary').waitFor();
+  await page.getByRole('button',{name:'Киберигра',exact:true}).click();
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.workspace')).find(x=>x.offsetParent!==null)?.querySelector('.metric.accent strong')?.textContent==='66,67');
   const prefs=await app.evaluate(({BrowserWindow,app})=>({version:app.getVersion(),packaged:app.isPackaged,prefs:BrowserWindow.getAllWindows()[0].webContents.getLastWebPreferences()}));
   assert.equal(prefs.version,version);assert.equal(prefs.packaged,true);assert.equal(prefs.prefs.nodeIntegration,false);assert.equal(prefs.prefs.contextIsolation,true);assert.equal(prefs.prefs.sandbox,true);
   checks.push('Packaged Electron calculates 200/3 with sandbox, contextIsolation and no Node integration');
@@ -38,6 +40,6 @@ const {version}=require('../package.json');
  if(process.argv.includes('--unpacked-only')){console.log(JSON.stringify({checks,partial:true},null,2));return;}
  require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'qa-portable.cjs')],{cwd:project,stdio:'inherit'});
  checks.push('Standalone portable EXE starts, unpacks and calculates cyber and budget scenarios correctly');
- const record={date:'2026-12-02',platform:'Windows x64',checks,passed:true,codeSigned:false,notes:['No real penetration test or empirical calibration of cyber-risk probabilities was performed.','Electron signing is not configured; this is a local educational build.']};
+ const record={date:'2026-12-07',platform:'Windows x64',checks,passed:true,codeSigned:false,notes:['No real penetration test or empirical calibration of cyber-risk probabilities was performed.','Electron signing is not configured; this is a local educational build.']};
  await fs.writeFile(path.join(project,'docs','release-checks.json'),JSON.stringify(record,null,2));console.log(JSON.stringify(record,null,2));
 })().catch(e=>{console.error(e);process.exit(1)});

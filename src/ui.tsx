@@ -1,5 +1,5 @@
-import { APP_VERSION } from './version';
 import type { LossSolution } from './security';
+import { buildReport, type ReportSection } from './report';
 
 export const f = (n: number, digits = 2) => Number.isFinite(n) ? n.toLocaleString('ru-RU', { maximumFractionDigits: digits }) : '—';
 export const pct = (n: number) => f(n * 100, 2) + ' %';
@@ -22,11 +22,11 @@ export function download(name: string, value: string, type = 'application/json')
   const a = document.createElement('a'); a.href = url; a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
-const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-export function downloadReport(title: string, sections: { title: string; text?: string; headers?: string[]; rows?: (string | number)[][] }[], data: unknown) {
-  const date = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' });
-  const html = `<!doctype html><html lang="ru"><meta charset="utf-8"><title>${escape(title)}</title><style>body{font:16px/1.6 'Segoe UI',sans-serif;max-width:1000px;margin:40px auto;padding:24px;color:#17283f}h1{font-size:30px}h2{font-size:22px;margin-top:30px}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #ccd5e0;padding:10px;text-align:left}th{background:#edf2f8}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}@media print{body{margin:0;padding:0}tr{break-inside:avoid}}</style><h1>${escape(title)}</h1><p>MatrixGames ${APP_VERSION} · ${escape(date)} МСК. Единица ущерба: тыс. руб. за эпизод. Учебные данные.</p>${sections.map((s) => `<h2>${escape(s.title)}</h2>${s.text ? `<p>${escape(s.text)}</p>` : ''}${s.rows ? `<table><thead><tr>${s.headers?.map((h) => `<th>${escape(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map((r) => `<tr>${r.map((v) => `<td>${escape(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}`).join('')}<h2>Данные для воспроизведения</h2><pre>${escape(JSON.stringify(data, null, 2))}</pre></html>`;
-  download('MatrixGames-отчёт.html', html, 'text/html;charset=utf-8');
+export function downloadReport(title: string, sections: ReportSection[]) {
+  const bytes = buildReport(title, sections);
+  const url = URL.createObjectURL(new Blob([new Uint8Array(bytes).buffer], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'MatrixGames-отчёт.docx'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
 export async function readJson(file: File): Promise<unknown> {

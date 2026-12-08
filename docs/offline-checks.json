@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "passed": true,
   "method": "Network disabled in Electron session and browser context; cache cleared before page reload",
   "checks": [
@@ -7,6 +7,7 @@
     "Game round and random outcome work offline",
     "Seeded simulation and sensitivity re-solving work offline",
     "1001-plan budget game works offline",
+    "DOCX report is generated offline and uses a native save dialog with a Word filename",
     "Local JSON export and import work offline",
     "Original solver works offline",
     "Embedded reference material works offline; bibliography has no external hyperlinks",

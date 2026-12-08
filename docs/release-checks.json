@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "platform": "Windows x64",
+  "checks": [
+    "Packaged Electron calculates 200/3 with sandbox, contextIsolation and no Node integration",
+    "Renderer has no require or process globals",
+    "CSP blocks eval in a DOM event while allowing HiGHS WebAssembly",
+    "Packaged renderer blocks outbound HTTP(S) fetch",
+    "Manual game uses crypto RNG and reveals a round in packaged app",
+    "Packaged app solves full 1001 by 4 budget game",
+    "Packaged app exports all 1001 plans with production CSP",
+    "Sources are plain local text; no external links",
+    "Standalone portable EXE starts, unpacks and calculates cyber and budget scenarios correctly"
+  ],
+  "passed": true,
+  "codeSigned": false,
+  "notes": [
+    "No real penetration test or empirical calibration of cyber-risk probabilities was performed.",
+    "Electron signing is not configured; this is a local educational build."
+  ]
+}

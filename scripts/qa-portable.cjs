@@ -15,11 +15,13 @@ const {version}=require('../package.json');
   assert.ok(endpoint,'Portable process did not expose its loopback debugging endpoint');
   browser=await chromium.connectOverCDP(endpoint);
   const context=browser.contexts()[0];let page=context.pages()[0];if(!page)page=await context.waitForEvent('page');
-  await page.waitForFunction(()=>document.querySelector('.workspace .metric.accent strong')?.textContent==='66,67');
+  await page.locator('.workspace:visible .decision-summary').waitFor();
+  await page.getByRole('button',{name:'Киберигра',exact:true}).click();
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.workspace')).find(x=>x.offsetParent!==null)?.querySelector('.metric.accent strong')?.textContent==='66,67');
   assert.ok((await page.locator('.version').innerText()).includes(version));
   await page.getByRole('button',{name:'Бюджет защиты',exact:true}).click();await page.getByRole('heading',{name:'Распределение средств',exact:true}).waitFor();
   assert.deepEqual(await page.locator('.workspace:visible .allocation-list b').allTextContents(),['30','0','50','20']);
-  const checked={date:'2026-12-02',portableStarted:true,cyberValue:66.66666666666667,budgetInvestments:[30,0,50,20],version,debugging:'loopback only; testing process closed after check'};
+  const checked={date:'2026-12-07',portableStarted:true,cyberValue:66.66666666666667,budgetInvestments:[30,0,50,20],version,debugging:'loopback only; testing process closed after check'};
   await fs.writeFile(path.join(project,'docs','portable-checks.json'),JSON.stringify(checked,null,2));console.log(JSON.stringify(checked));
  }finally{
   if(browser){try{const session=await browser.newBrowserCDPSession();await session.send('Browser.close');}catch{}await browser.close().catch(()=>{});}

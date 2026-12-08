@@ -1,5 +1,6 @@
 {
   "checks": [
+    "Application starts with the problem-oriented budget scenario",
     "Initial LP calculation renders 66.67 with no browser exception",
     "Invalid probability hides previous solution",
     "Numerical certificate is available",
@@ -7,19 +8,24 @@
     "Attack is committed first and round reveals model outcome",
     "Seeded experiment reproduces identical results",
     "Sensitivity re-solves three impact scenarios",
-    "HTML report escapes user-controlled text",
+    "Word report is a DOCX package and escapes user-controlled text",
     "Full 1001-plan budget scenario renders document optimum",
     "Budget edit recalculates 80/70/150 scenario",
     "Budget JSON round trip restores original input",
     "CSV export contains every plan",
     "Budget comparison shows all three scenario counts",
+    "Budget Word report and both decision charts are available",
+    "Budget comparison follows current input instead of hardcoded defaults",
     "Enumeration guard prevents excessive plans and stale results",
     "Zero-budget scenario is handled",
+    "Infeasible neighboring budget preserves the other comparison results",
     "Original coordinated-team solver remains operational",
     "Defense guide distinguishes proposed rubric and source-backed claims",
     "800px window has no page-level horizontal overflow",
     "No uncaught browser errors or failed requests"
   ],
   "errors": [],
-  "network": []
+  "network": [],
+  "version": "0.7.0",
+  "date": "2026-12-07"
 }

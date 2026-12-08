@@ -55,3 +55,7 @@ min_i (Lq)[i] <= истинная цена <= max_j (L^T p)[j].
 - [OWASP: SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html), [Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [Denial of Service](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html).
 
 Эти источники обосновывают метод и предметные ограничения, но не численные коэффициенты примеров.
+
+## Визуализация и отчёт
+
+Полосы до и после используют общую шкалу и числовые подписи. Цвет остатка не означает безопасность. Столбцы сравнения бюджетов показывают только рассчитанные точки; между ними оптимум не интерполируется. Сравнение использует текущее значение и ±20 %, а ограничения каждого варианта обрабатываются независимо. Word формируется из актуального результата, полная матрица сохраняется отдельно в CSV.

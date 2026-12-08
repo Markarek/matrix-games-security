@@ -9,8 +9,10 @@ const project=path.resolve(__dirname,'..');
   await app.evaluate(async({session})=>{await session.defaultSession.clearCache();session.defaultSession.enableNetworkEmulation({offline:true})});
   await page.context().setOffline(true);
   await page.reload();
-  await page.waitForFunction(()=>document.querySelector('.workspace .metric.accent strong')?.textContent==='66,67');
-  assert.equal(await page.locator('.version').innerText(),'0.6.0');await fs.mkdir(path.join(project,'docs','images'),{recursive:true});await page.screenshot({path:path.join(project,'docs','images','model.png'),fullPage:true});checks.push('Cold reload and LP computation work with network disabled and cache cleared; header shows version only');
+  await page.locator('.workspace:visible .decision-summary').waitFor();
+  await page.getByRole('button',{name:'Киберигра',exact:true}).click();
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.workspace')).find(x=>x.offsetParent!==null)?.querySelector('.metric.accent strong')?.textContent==='66,67');
+  assert.equal(await page.locator('.version').innerText(),'0.7.0');await fs.mkdir(path.join(project,'docs','images'),{recursive:true});await page.screenshot({path:path.join(project,'docs','images','model.png'),fullPage:true});checks.push('Cold reload and LP computation work with network disabled and cache cleared; header shows version only');
   await page.getByRole('button',{name:'Сыграть раунд',exact:true}).click();await page.getByRole('button',{name:'Начать раунд',exact:true}).click();await page.getByRole('button',{name:'Доверить ход оптимальной смеси',exact:true}).click();await page.locator('.round-result').waitFor();checks.push('Game round and random outcome work offline');
   await page.getByRole('button',{name:'Эксперименты',exact:true}).click();await page.getByRole('button',{name:'Провести эксперимент',exact:true}).click();await page.locator('.experiment-caption').waitFor();
   await page.getByRole('button',{name:'Рассчитать чувствительность',exact:true}).click();await page.locator('.sensitivity-results tbody tr').last().waitFor();checks.push('Seeded simulation and sensitivity re-solving work offline');
@@ -19,13 +21,19 @@ const project=path.resolve(__dirname,'..');
   await app.evaluate(({session},savePath)=>{session.defaultSession.once('will-download',(_e,item)=>item.setSavePath(savePath))},saved);
   await page.getByRole('button',{name:'Сохранить JSON',exact:true}).click();
   for(let n=0;n<50;n++){try{assert.equal(JSON.parse(await fs.readFile(saved,'utf8')).plans.length,1001);break}catch(e){if(n===49)throw e;await new Promise(r=>setTimeout(r,100))}}
+  const word=path.join(project,'docs','qa-artifacts','offline-report.docx');
+  await fs.mkdir(path.dirname(word),{recursive:true});
+  await app.evaluate(({session},savePath)=>{session.defaultSession.once('will-download',(_e,item)=>{const options=item.getSaveDialogOptions();if(!options.defaultPath.endsWith('.docx'))throw new Error('Missing Word save dialog options');item.setSavePath(savePath)})},word);
+  await page.getByRole('button',{name:'Отчёт Word',exact:true}).click();
+  for(let n=0;n<50;n++){try{assert.equal((await fs.readFile(word)).readUInt32LE(0),0x04034b50);break}catch(e){if(n===49)throw e;await new Promise(r=>setTimeout(r,100))}}
+  checks.push('DOCX report is generated offline and uses a native save dialog with a Word filename');
   await page.locator('.workspace:visible input[type=file]').setInputFiles(saved);await page.getByRole('heading',{name:'Распределение средств',exact:true}).waitFor();checks.push('Local JSON export and import work offline');
   await page.getByRole('button',{name:'Общий решатель',exact:true}).click();await page.getByRole('button',{name:'Загрузить контрольный пример',exact:true}).click();await page.locator('.answer-main strong').waitFor();assert.equal(await page.locator('.answer-main strong').innerText(),'13');checks.push('Original solver works offline');
   await page.getByRole('button',{name:'Для защиты',exact:true}).click();assert.equal(await page.locator('a[href^="http"]').count(),0);assert.ok((await page.locator('.source-list').innerText()).includes('NIST'));checks.push('Embedded reference material works offline; bibliography has no external hyperlinks');
   const windowsBefore=await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().length);
   await page.evaluate(()=>window.open('https://example.com'));assert.equal(await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().length),windowsBefore);checks.push('New external browser windows are denied');
   assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);
-  const result={version:'0.6.0',passed:true,method:'Network disabled in Electron session and browser context; cache cleared before page reload',checks,outboundWebRequests:requests,uncaughtErrors:errors};
+  const result={version:'0.7.0',passed:true,method:'Network disabled in Electron session and browser context; cache cleared before page reload',checks,outboundWebRequests:requests,uncaughtErrors:errors};
   await fs.writeFile(path.join(project,'docs','offline-checks.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
  }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

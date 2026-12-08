@@ -1,20 +1,20 @@
 {
-  "version": "0.6.0",
-  "date": "2026-12-02",
+  "version": "0.7.0",
+  "date": "2026-12-07",
   "unitTests": {
-    "passed": 22,
+    "passed": 25,
     "failed": 0
   },
   "uiChecks": {
-    "passed": 19,
+    "passed": 23,
     "failed": 0
   },
   "offlineChecks": {
-    "passed": 8,
+    "passed": 9,
     "outboundRequests": 0
   },
   "portable": {
-    "date": "2026-12-02",
+    "date": "2026-12-07",
     "portableStarted": true,
     "cyberValue": 66.66666666666667,
     "budgetInvestments": [
@@ -23,7 +23,7 @@
       50,
       20
     ],
-    "version": "0.6.0",
+    "version": "0.7.0",
     "debugging": "loopback only; testing process closed after check"
   },
   "runtimeDependencies": {
@@ -33,5 +33,15 @@
     "scheduler": "MIT"
   },
   "codeSigned": false,
-  "limits": "Synthetic data; no real-world security product effectiveness was measured."
+  "limits": "Synthetic data; no real-world security product effectiveness was measured.",
+  "documents": {
+    "renderedWith": "Microsoft Word native PDF export and Poppler PNG inspection",
+    "manualPages": 9,
+    "demoPages": 1,
+    "sourcePages": 65,
+    "sourceFiles": 35,
+    "docxXMLandCRC": "passed",
+    "sourceHashes": "passed",
+    "sourcePdfAClaimed": false
+  }
 }

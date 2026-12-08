@@ -24,6 +24,14 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  session.defaultSession.on('will-download', (_event, item) => {
+    const extension = path.extname(item.getFilename()).slice(1);
+    item.setSaveDialogOptions({
+      title: 'Сохранить результат MatrixGames',
+      defaultPath: path.join(app.getPath('documents'), path.basename(item.getFilename())),
+      filters: [{ name: extension === 'docx' ? 'Документ Word' : 'Файл результата', extensions: [extension || '*'] }],
+    });
+  });
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
   if (app.isPackaged) {
