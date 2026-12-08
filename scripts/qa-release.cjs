@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),project=root;
 const checks=[];
 const {version}=require('../package.json');
 (async()=>{
- const app=await electron.launch({executablePath:path.join(project,'release','win-unpacked','Матричные игры.exe'),timeout:30000});
+ const app=await electron.launch({executablePath:path.join(project,'release','win-unpacked','MatrixGames.exe'),timeout:30000});
  try{
   const page=await app.firstWindow();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.locator('.workspace:visible .decision-summary').waitFor();
@@ -13,6 +13,11 @@ const {version}=require('../package.json');
   const prefs=await app.evaluate(({BrowserWindow,app})=>({version:app.getVersion(),packaged:app.isPackaged,prefs:BrowserWindow.getAllWindows()[0].webContents.getLastWebPreferences()}));
   assert.equal(prefs.version,version);assert.equal(prefs.packaged,true);assert.equal(prefs.prefs.nodeIntegration,false);assert.equal(prefs.prefs.contextIsolation,true);assert.equal(prefs.prefs.sandbox,true);
   checks.push('Packaged Electron calculates 200/3 with sandbox, contextIsolation and no Node integration');
+  const branding=require('../branding.json');
+  assert.equal(await page.title(),branding.title+' '+branding.subtitle);
+  assert.equal(await page.locator('.product-mark b').innerText(),branding.title);
+  assert.equal(await page.locator('.product-mark small').innerText(),branding.subtitle);
+  checks.push('Renamed product title is present in the native window and both branding lines');
   const exposed=await page.evaluate(()=>({require:typeof window.require,process:typeof window.process}));assert.deepEqual(exposed,{require:'undefined',process:'undefined'});
   checks.push('Renderer has no require or process globals');
   assert.ok(await page.locator('meta[http-equiv="Content-Security-Policy"]').count());
@@ -40,6 +45,6 @@ const {version}=require('../package.json');
  if(process.argv.includes('--unpacked-only')){console.log(JSON.stringify({checks,partial:true},null,2));return;}
  require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'qa-portable.cjs')],{cwd:project,stdio:'inherit'});
  checks.push('Standalone portable EXE starts, unpacks and calculates cyber and budget scenarios correctly');
- const record={date:'2026-12-07',platform:'Windows x64',checks,passed:true,codeSigned:false,notes:['No real penetration test or empirical calibration of cyber-risk probabilities was performed.','Electron signing is not configured; this is a local educational build.']};
+ const record={date:'2026-12-08',platform:'Windows x64',checks,passed:true,codeSigned:false,notes:['No real penetration test or empirical calibration of cyber-risk probabilities was performed.','Electron signing is not configured; this is a local educational build.']};
  await fs.writeFile(path.join(project,'docs','release-checks.json'),JSON.stringify(record,null,2));console.log(JSON.stringify(record,null,2));
 })().catch(e=>{console.error(e);process.exit(1)});

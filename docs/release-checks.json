@@ -1,8 +1,9 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "platform": "Windows x64",
   "checks": [
     "Packaged Electron calculates 200/3 with sandbox, contextIsolation and no Node integration",
+    "Renamed product title is present in the native window and both branding lines",
     "Renderer has no require or process globals",
     "CSP blocks eval in a DOM event while allowing HiGHS WebAssembly",
     "Packaged renderer blocks outbound HTTP(S) fetch",

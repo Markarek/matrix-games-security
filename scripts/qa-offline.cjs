@@ -1,8 +1,9 @@
 const {_electron:electron}=require('playwright');
 const path=require('node:path');const fs=require('node:fs/promises');const assert=require('node:assert/strict');
 const project=path.resolve(__dirname,'..');
+const {version}=require('../package.json');
 (async()=>{
- const app=await electron.launch({executablePath:path.join(project,'release','win-unpacked','Матричные игры.exe'),timeout:30000});
+ const app=await electron.launch({executablePath:path.join(project,'release','win-unpacked','MatrixGames.exe'),timeout:30000});
  const checks=[],requests=[],errors=[];
  try{
   const page=await app.firstWindow();page.on('request',r=>{if(/^(https?|wss?):/.test(r.url()))requests.push(r.url())});page.on('pageerror',e=>errors.push(e.message));
@@ -12,7 +13,7 @@ const project=path.resolve(__dirname,'..');
   await page.locator('.workspace:visible .decision-summary').waitFor();
   await page.getByRole('button',{name:'Киберигра',exact:true}).click();
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.workspace')).find(x=>x.offsetParent!==null)?.querySelector('.metric.accent strong')?.textContent==='66,67');
-  assert.equal(await page.locator('.version').innerText(),'0.7.0');await fs.mkdir(path.join(project,'docs','images'),{recursive:true});await page.screenshot({path:path.join(project,'docs','images','model.png'),fullPage:true});checks.push('Cold reload and LP computation work with network disabled and cache cleared; header shows version only');
+  assert.equal(await page.locator('.version').innerText(),version);await fs.mkdir(path.join(project,'docs','images'),{recursive:true});await page.screenshot({path:path.join(project,'docs','images','model.png'),fullPage:true});checks.push('Cold reload and LP computation work with network disabled and cache cleared; header shows version only');
   await page.getByRole('button',{name:'Сыграть раунд',exact:true}).click();await page.getByRole('button',{name:'Начать раунд',exact:true}).click();await page.getByRole('button',{name:'Доверить ход оптимальной смеси',exact:true}).click();await page.locator('.round-result').waitFor();checks.push('Game round and random outcome work offline');
   await page.getByRole('button',{name:'Эксперименты',exact:true}).click();await page.getByRole('button',{name:'Провести эксперимент',exact:true}).click();await page.locator('.experiment-caption').waitFor();
   await page.getByRole('button',{name:'Рассчитать чувствительность',exact:true}).click();await page.locator('.sensitivity-results tbody tr').last().waitFor();checks.push('Seeded simulation and sensitivity re-solving work offline');
@@ -33,7 +34,7 @@ const project=path.resolve(__dirname,'..');
   const windowsBefore=await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().length);
   await page.evaluate(()=>window.open('https://example.com'));assert.equal(await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().length),windowsBefore);checks.push('New external browser windows are denied');
   assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);
-  const result={version:'0.7.0',passed:true,method:'Network disabled in Electron session and browser context; cache cleared before page reload',checks,outboundWebRequests:requests,uncaughtErrors:errors};
+  const result={version:version,passed:true,method:'Network disabled in Electron session and browser context; cache cleared before page reload',checks,outboundWebRequests:requests,uncaughtErrors:errors};
   await fs.writeFile(path.join(project,'docs','offline-checks.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
  }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

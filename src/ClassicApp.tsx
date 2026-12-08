@@ -138,7 +138,7 @@ export default function ClassicApp() {
 
   return <main className="app">
     <div className="classic-actions"><button className="button" onClick={() => { setInput(resizeGame(structuredClone(exampleGame), [2, 2], [2, 2])); setPair([0, 0]); setDrafts({}); setOutcomePage(0); }}>Загрузить контрольный пример</button><button className="button" onClick={() => { setInput(structuredClone(emptyGame)); setPair([0, 0]); setDrafts({}); setOutcomePage(0); }}>Очистить данные</button></div>
-    <header className="masthead"><div className="brand"><span className="brand-symbol">∑</span> Теория игр / расчетная модель</div><div className="masthead-main"><div><h1>Матричные <em>игры</em></h1><p>Настройте команды, заполните выигрыши и изучите решение.</p></div></div></header>
+    <header className="masthead"><div className="brand"><span className="brand-symbol">∑</span> Теория игр / расчетная модель</div><div className="masthead-main"><div><h1>Общий решатель <em>матричных игр</em></h1><p>Настройте команды, заполните выигрыши и изучите решение.</p></div></div></header>
 
     <section className="section-block"><div className="section-title"><h2>Состав команд</h2><p>В каждой команде от одного до трёх игроков. У каждого игрока от одной до трёх стратегий.</p></div><div className="team-grid"><TeamControls team={1} counts={input.teamOneStrategies} onChange={(counts) => changeCounts(1, counts)} /><TeamControls team={2} counts={input.teamTwoStrategies} onChange={(counts) => changeCounts(2, counts)} /></div></section>
 

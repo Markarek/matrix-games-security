@@ -1,12 +1,12 @@
 {
-  "version": "0.7.0",
-  "date": "2026-12-07",
+  "version": "0.7.1",
+  "date": "2026-12-08",
   "unitTests": {
     "passed": 25,
     "failed": 0
   },
   "uiChecks": {
-    "passed": 23,
+    "passed": 24,
     "failed": 0
   },
   "offlineChecks": {
@@ -14,7 +14,7 @@
     "outboundRequests": 0
   },
   "portable": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "portableStarted": true,
     "cyberValue": 66.66666666666667,
     "budgetInvestments": [
@@ -23,7 +23,7 @@
       50,
       20
     ],
-    "version": "0.7.0",
+    "version": "0.7.1",
     "debugging": "loopback only; testing process closed after check"
   },
   "runtimeDependencies": {
@@ -38,10 +38,18 @@
     "renderedWith": "Microsoft Word native PDF export and Poppler PNG inspection",
     "manualPages": 9,
     "demoPages": 1,
-    "sourcePages": 65,
-    "sourceFiles": 35,
+    "sourcePages": 67,
+    "sourceFiles": 37,
     "docxXMLandCRC": "passed",
     "sourceHashes": "passed",
     "sourcePdfAClaimed": false
+  },
+  "productName": {
+    "title": "Моделирование процессов обеспечения информационной безопасности",
+    "subtitle": "Объекты защиты на основе матричных игр"
+  },
+  "releaseChecks": {
+    "passed": 10,
+    "failed": 0
   }
 }

@@ -1,5 +1,6 @@
 {
   "checks": [
+    "New product name appears in the browser title and application header",
     "Application starts with the problem-oriented budget scenario",
     "Initial LP calculation renders 66.67 with no browser exception",
     "Invalid probability hides previous solution",
@@ -26,6 +27,6 @@
   ],
   "errors": [],
   "network": [],
-  "version": "0.7.0",
-  "date": "2026-12-07"
+  "version": "0.7.1",
+  "date": "2026-12-08"
 }

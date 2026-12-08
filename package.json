@@ -1,6 +1,6 @@
 {
   "name": "matrix-games-security",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,11 +12,12 @@
   "main": "electron/main.cjs",
   "build": {
     "appId": "ru.matrixgames.desktop",
-    "productName": "Матричные игры",
+    "productName": "Моделирование процессов обеспечения информационной безопасности Объекты защиты на основе матричных игр",
     "files": [
       "dist/**/*",
       "electron/**/*",
-      "package.json"
+      "package.json",
+      "branding.json"
     ],
     "directories": {
       "output": "release"
@@ -26,7 +27,8 @@
       "target": [
         "portable"
       ],
-      "artifactName": "MatrixGames-${version}.exe"
+      "artifactName": "MatrixGames-${version}.exe",
+      "executableName": "MatrixGames"
     },
     "extraResources": [
       {
@@ -59,7 +61,7 @@
     "vite": "^6.3.5",
     "wait-on": "^8.0.4"
   },
-  "description": "Учебная система матричных игр и поддержки решений по защите веб-приложения",
+  "description": "Моделирование процессов обеспечения информационной безопасности Объекты защиты на основе матричных игр",
   "author": "Markarek",
   "engines": {
     "node": ">=22.18.0"

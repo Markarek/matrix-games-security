@@ -21,7 +21,7 @@ const {version}=require('../package.json');
   assert.ok((await page.locator('.version').innerText()).includes(version));
   await page.getByRole('button',{name:'Бюджет защиты',exact:true}).click();await page.getByRole('heading',{name:'Распределение средств',exact:true}).waitFor();
   assert.deepEqual(await page.locator('.workspace:visible .allocation-list b').allTextContents(),['30','0','50','20']);
-  const checked={date:'2026-12-07',portableStarted:true,cyberValue:66.66666666666667,budgetInvestments:[30,0,50,20],version,debugging:'loopback only; testing process closed after check'};
+  const checked={date:'2026-12-08',portableStarted:true,cyberValue:66.66666666666667,budgetInvestments:[30,0,50,20],version,debugging:'loopback only; testing process closed after check'};
   await fs.writeFile(path.join(project,'docs','portable-checks.json'),JSON.stringify(checked,null,2));console.log(JSON.stringify(checked));
  }finally{
   if(browser){try{const session=await browser.newBrowserCDPSession();await session.send('Browser.close');}catch{}await browser.close().catch(()=>{});}

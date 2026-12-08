@@ -12,6 +12,9 @@ from reportlab.lib.pagesizes import A4
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version']
+BRAND = json.loads((ROOT/'branding.json').read_text(encoding='utf-8'))
+APP_NAME, APP_SUBTITLE = BRAND['title'], BRAND['subtitle']
+APP_FULL_NAME = APP_NAME+' '+APP_SUBTITLE
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', type=Path, default=ROOT/'docs'/'deliverables')
 args = parser.parse_args()
@@ -31,10 +34,10 @@ def document(title, subtitle):
     d.styles['Heading 2'].font.size=Pt(12)
     for name in ['Heading 1','Heading 2']: d.styles[name].paragraph_format.keep_with_next=True
     footer=sec.footer.paragraphs[0];footer.alignment=2
-    r=footer.add_run(f'MatrixGames {VERSION}  |  ');r.font.size=Pt(9)
+    r=footer.add_run(f'Версия {VERSION}  |  ');r.font.size=Pt(9)
     field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.append(field)
     d.add_paragraph(title,'Title');d.add_paragraph(subtitle,'Subtitle')
-    d.core_properties.author='MatrixGames';d.core_properties.title=title
+    d.core_properties.author='Markarek';d.core_properties.title=title
     return d
 
 def p(text): return D.add_paragraph(text)
@@ -63,7 +66,7 @@ def math(text):
     para=D.add_paragraph();para.paragraph_format.space_after=Pt(10)
     om=OxmlElement('m:oMath');run=OxmlElement('m:r');t=OxmlElement('m:t');t.text=text;run.append(t);om.append(run);para._p.append(om)
 
-D=document('Система поддержки решений в информационной безопасности','Пояснительная записка и руководство пользователя\nMatrixGames '+VERSION+' · 7 декабря 2026 года')
+D=document(APP_NAME+'\n'+APP_SUBTITLE,'Пояснительная записка и руководство пользователя\nВерсия '+VERSION+' · 8 декабря 2026 года')
 p('Программа помогает исследовать распределение ограниченного ресурса защиты в условиях выбора атакующего. Основной сценарий — разовая закупка: пользователь задаёт бюджет и оценки угроз, получает фиксированный план, сравнивает остаточные потери и формирует отчёт Word. Дополнительная киберигра показывает, когда случайный скрытый выбор режима полезнее постоянного поведения.')
 p('Работа объединяет матричные игры и информационную безопасность через явно построенную матрицу потерь. Результат является оптимальным для заданной учебной модели; численные коэффициенты примеров синтетические и не описывают эффективность реальных средств защиты.')
 h('Назначение и предметная постановка')
@@ -220,7 +223,7 @@ for text in [
 D.save(OUT/'Пояснительная_записка_и_руководство.docx')
 
 # Concise rehearsal sheet is separate from the full manual.
-D=document('Порядок демонстрации MatrixGames','Памятка команде · версия '+VERSION)
+D=document('Порядок демонстрации программы',APP_NAME+'\n'+APP_SUBTITLE+'\nПамятка команде · версия '+VERSION)
 p('Цель показа — объяснить решение задачи защиты веб-приложения при ограниченном бюджете и показать, как матричная игра связывает выбор защиты с выбором атакующего.')
 table(['Шаг','Что показать и сказать'],[
 ['1  Постановка','Актив — веб-приложение. Одна атака за эпизод. Бюджет 100 тыс. руб., шаг 10, данные учебные.'],
@@ -244,19 +247,21 @@ pdfmetrics.registerFont(TTFont('Code',str(mono)));pdfmetrics.registerFont(TTFont
 files=[]
 for folder in ['src','electron','tests','scripts']:
     files += [p for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in {'.ts','.tsx','.css','.cjs','.mjs','.py'}]
-files += [ROOT/n for n in ['package.json','tsconfig.json','vite.config.ts','index.html'] if (ROOT/n).exists()]
+files += [ROOT/n for n in ['branding.json','package.json','tsconfig.json','vite.config.ts','index.html'] if (ROOT/n).exists()]
 files=sorted(set(files),key=lambda p:p.relative_to(ROOT).as_posix())
 W,H=A4; margin=38; font_size=7.8; line_height=10.4
-c=canvas.Canvas(str(OUT/'Исходный_код.pdf'),pagesize=A4);c.setTitle('MatrixGames '+VERSION+' — исходный код');c.setAuthor('MatrixGames')
+c=canvas.Canvas(str(OUT/'Исходный_код.pdf'),pagesize=A4);c.setTitle(APP_FULL_NAME+' — исходный код');c.setAuthor('Markarek')
 page=1;y=H-50;manifest=[]
 def next_page():
     global page,y
-    c.setFont('Text',8);c.setFillColorRGB(.3,.35,.4);c.drawString(margin,24,'MatrixGames '+VERSION+' | исходный код');c.drawRightString(W-margin,24,str(page));c.showPage();page+=1;y=H-50
+    c.setFont('Text',8);c.setFillColorRGB(.3,.35,.4);c.drawString(margin,24,'Версия '+VERSION+' | исходный код');c.drawRightString(W-margin,24,str(page));c.showPage();page+=1;y=H-50
 def line(text,font='Code',size=font_size):
     global y
     if y<45:next_page()
     c.setFont(font,size);c.setFillColorRGB(.08,.12,.17);c.drawString(margin,y,text);y-=line_height
-line('Исходный код MatrixGames '+VERSION,'Text',17);y-=14
+line(APP_NAME,'Text',13);y-=6
+line(APP_SUBTITLE,'Text',12);y-=10
+line('Исходный код · версия '+VERSION,'Text',11);y-=14
 for text in [
 'Листинг собственного кода программы, тестов и средств проверки.',
 'Сторонние зависимости, node_modules, dist и готовый EXE не включены.',

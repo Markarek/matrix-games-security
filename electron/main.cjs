@@ -1,8 +1,12 @@
 const { app, BrowserWindow, session } = require('electron');
 const path = require('node:path');
+const branding = require('../branding.json');
+const fullName = `${branding.title} ${branding.subtitle}`;
+app.setName(fullName);
 
 function createWindow() {
   const window = new BrowserWindow({
+    title: fullName,
     width: 1320,
     height: 900,
     minWidth: 800,
@@ -27,7 +31,7 @@ app.whenReady().then(() => {
   session.defaultSession.on('will-download', (_event, item) => {
     const extension = path.extname(item.getFilename()).slice(1);
     item.setSaveDialogOptions({
-      title: 'Сохранить результат MatrixGames',
+      title: 'Сохранить результат расчёта',
       defaultPath: path.join(app.getPath('documents'), path.basename(item.getFilename())),
       filters: [{ name: extension === 'docx' ? 'Документ Word' : 'Файл результата', extensions: [extension || '*'] }],
     });
