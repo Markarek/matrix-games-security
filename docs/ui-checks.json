@@ -20,6 +20,12 @@
     "Enumeration guard prevents excessive plans and stale results",
     "Zero-budget scenario is handled",
     "Infeasible neighboring budget preserves the other comparison results",
+    "Adding and naming a fifth direction recalculates the complete 3003 by 5 game",
+    "Custom names and five directions are included in JSON, Word and quoted CSV",
+    "Deleting a direction and importing JSON restores names and aligned parameter vectors",
+    "The last remaining direction cannot be deleted",
+    "Twenty directions and a zero-budget game work within the interface limits",
+    "Published four-direction v1 JSON remains compatible",
     "Original coordinated-team solver remains operational",
     "Defense tab and its content are removed; exactly three navigation modes remain",
     "800px window has no page-level horizontal overflow",
@@ -27,6 +33,6 @@
   ],
   "errors": [],
   "network": [],
-  "version": "0.7.2",
+  "version": "0.8.0",
   "date": "2026-12-08"
 }

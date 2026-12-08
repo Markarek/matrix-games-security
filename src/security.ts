@@ -41,28 +41,54 @@ export async function solveLossMatrix(loss: number[][]): Promise<LossSolution> {
   };
 }
 
-export type BudgetInput = { budget: number; step: number; initial: number[]; efficiency: number[]; minimum: number[] };
+export type BudgetInput = { budget: number; step: number; names: string[]; initial: number[]; efficiency: number[]; minimum: number[] };
 export type BudgetPlan = { investments: number[]; cost: number; loss: number[]; worst: number };
 export const budgetThreats = ['SQL-инъекция', 'XSS', 'DDoS', 'Подбор пароля'];
-export const defaultBudget: BudgetInput = { budget: 100, step: 10, initial: [250, 100, 350, 200], efficiency: [5, 5, 5, 5], minimum: [0, 0, 0, 0] };
+export const MAX_BUDGET_DIRECTIONS = 20;
+export const defaultBudget: BudgetInput = { budget: 100, step: 10, names: [...budgetThreats], initial: [250, 100, 350, 200], efficiency: [5, 5, 5, 5], minimum: [0, 0, 0, 0] };
+
+export function validateBudgetInput(input: BudgetInput): void {
+  if (!input || !Array.isArray(input.names) || input.names.length < 1 || input.names.length > MAX_BUDGET_DIRECTIONS) throw new Error(`Нужно от 1 до ${MAX_BUDGET_DIRECTIONS} направлений защиты.`);
+  const { names, budget, step, initial, efficiency, minimum } = input;
+  if (Array.from(names).some((name) => typeof name !== 'string' || !name.trim() || name.length > 80 || /[\u0000-\u001f\u007f]/.test(name))) throw new Error('Название направления должно содержать от 1 до 80 символов без переносов строк.');
+  if (new Set(names.map((name) => name.trim().toLocaleLowerCase('ru-RU'))).size !== names.length) throw new Error('Названия направлений должны различаться.');
+  if (!Number.isFinite(budget) || budget < 0 || budget > 10000 || !Number.isFinite(step) || step <= 0 || step > 10000 ||
+    ![initial, efficiency, minimum].every((values) => Array.isArray(values) && values.length === names.length && Array.from(values).every((v) => Number.isFinite(v) && v >= 0 && v <= 1e9))) {
+    throw new Error('Проверьте бюджет, положительный шаг и неотрицательные параметры каждого направления.');
+  }
+}
+
+export function parseBudgetScenario(value: unknown): BudgetInput {
+  if (!value || typeof value !== 'object') throw new Error('Нужен JSON-сценарий бюджета.');
+  const raw = value as { schema?: unknown; input?: unknown };
+  if (!['matrixgames-budget-v1', 'matrixgames-budget-v2'].includes(String(raw.schema)) || !raw.input || typeof raw.input !== 'object') throw new Error('Нужен сценарий matrixgames-budget-v2 или прежний matrixgames-budget-v1.');
+  const data = raw.input as Partial<BudgetInput>;
+  // Only the published four-direction v1 format had implicit names.
+  const names = data.names === undefined && raw.schema === 'matrixgames-budget-v1' && Array.isArray(data.initial) && data.initial.length === 4 ? [...budgetThreats] : data.names;
+  const input = { budget: data.budget, step: data.step, names, initial: data.initial, efficiency: data.efficiency, minimum: data.minimum } as BudgetInput;
+  validateBudgetInput(input);
+  generatePlans(input);
+  return structuredClone(input);
+}
 
 export function generatePlans(input: BudgetInput): BudgetPlan[] {
+  validateBudgetInput(input);
   const { budget, step, initial, efficiency, minimum } = input;
-  if (!Number.isFinite(budget) || budget < 0 || budget > 10000 || !Number.isFinite(step) || step <= 0 || step > 10000 ||
-    initial.length !== 4 || efficiency.length !== 4 || minimum.length !== 4 ||
-    [...initial, ...efficiency, ...minimum].some((v) => !Number.isFinite(v) || v < 0 || v > 1e9)) {
-    throw new Error('Проверьте бюджет, положительный шаг и четыре неотрицательных значения каждого параметра.');
-  }
+  const dimensions = input.names.length;
   const roundedMinimum = minimum.map((v) => Math.ceil((v - 1e-10) / step) * step);
   const baseCost = roundedMinimum.reduce((a, b) => a + b, 0);
   if (baseCost > budget + 1e-8) throw new Error('Нет допустимого плана: обязательные вложения с учётом шага превышают бюджет.');
   const units = Math.floor((budget - baseCost + 1e-8) / step);
-  // Stars and bars: allocations to four directions plus unspent budget.
-  const count = (units + 1) * (units + 2) * (units + 3) * (units + 4) / 24;
-  if (count > 5000) throw new Error(`Получается ${count.toLocaleString('ru-RU')} планов. Увеличьте шаг: лимит учебного перебора — 5000 планов.`);
+  // Stars and bars: C(units + dimensions, dimensions), including unspent budget.
+  // This count increases with k; stop before enumerating or overflowing huge counts.
+  let count = 1;
+  for (let k = 1; k <= dimensions; k++) {
+    count = Math.round(count * (units + k) / k);
+    if (count > 5000) throw new Error('Число допустимых планов превышает 5000. Увеличьте шаг вложений или уменьшите бюджет.');
+  }
   const plans: BudgetPlan[] = [];
   function visit(values: number[], remaining: number) {
-    if (values.length === 4) {
+    if (values.length === dimensions) {
       const investments = values.map((v, j) => v * step + roundedMinimum[j]);
       const cost = investments.reduce((a, b) => a + b, 0);
       const loss = initial.map((v, j) => Math.max(0, v - efficiency[j] * investments[j]));

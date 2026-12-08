@@ -1,5 +1,5 @@
 {
-  "version": "0.7.2",
+  "version": "0.8.0",
   "files": [
     {
       "file": "branding.json",
@@ -24,234 +24,248 @@
     },
     {
       "file": "package.json",
-      "sha256": "338facb2507ab6de70364c84da60c58481dbd3121da48af115879a1263775feb",
+      "sha256": "b8983d2595bd3405756ac82beeb8a0c8a784eae1c549647c991f2c5f699a2da3",
       "lines": 78,
       "firstPage": 5,
       "lastPage": 6
     },
     {
       "file": "scripts/make-docs.py",
-      "sha256": "490a5a3a13089f7b2b3e167b0a3024111101b297cb3fab9d9b6396f8f1d4345a",
-      "lines": 285,
+      "sha256": "a7587ced18c5efbe97764b4e4103e4852ba296d5e9e73f733c3b0cfaa385c093",
+      "lines": 289,
       "firstPage": 7,
-      "lastPage": 12
+      "lastPage": 13
     },
     {
       "file": "scripts/qa-offline.cjs",
-      "sha256": "64b74cef45060428ac41f514720d75628cb74d52e9ffc30e65778cb586bd5e1c",
-      "lines": 40,
-      "firstPage": 13,
-      "lastPage": 14
+      "sha256": "f015f72da8baf372a5fc32e96d95966589177a0e4c74cdc56fa0a8472b267b3a",
+      "lines": 46,
+      "firstPage": 14,
+      "lastPage": 15
     },
     {
       "file": "scripts/qa-portable.cjs",
-      "sha256": "9574ee289b92918519c13759ecea1c0ca48e50aa2389e1f660aa6d1badf95ff2",
-      "lines": 30,
-      "firstPage": 15,
-      "lastPage": 15
+      "sha256": "8aa88ca1e03d3cd6d6a9e211ef8edcc2c956e1da87b1515b22c7b3771620f366",
+      "lines": 36,
+      "firstPage": 16,
+      "lastPage": 16
     },
     {
       "file": "scripts/qa-release.cjs",
       "sha256": "053361dcd72d5f4fd54708cd0045553e5bd7e505f203319e6d9cad80363f4520",
       "lines": 50,
-      "firstPage": 16,
-      "lastPage": 17
+      "firstPage": 17,
+      "lastPage": 18
     },
     {
       "file": "scripts/qa-ui.cjs",
-      "sha256": "78ea755212aa77cbc334b05473207628be2911ad65ab3bdfa9960abcb0e3e8d8",
-      "lines": 79,
-      "firstPage": 18,
-      "lastPage": 20
+      "sha256": "7269585cca7fad20fa56e11056acd2cb537af569f22c02c17ab0f3c3db96ba7d",
+      "lines": 98,
+      "firstPage": 19,
+      "lastPage": 21
     },
     {
       "file": "scripts/research-experiments.mjs",
       "sha256": "2a4e80e4439a3740a208e6cb6d814c46bfc7854dfb6582296873f70fe81949e9",
       "lines": 14,
-      "firstPage": 21,
-      "lastPage": 21
+      "firstPage": 22,
+      "lastPage": 22
     },
     {
       "file": "src/BudgetView.tsx",
-      "sha256": "368c89b117924cf62a5d5dec5be2cab34e634f63ed729dfa91c7c21b6923b015",
-      "lines": 83,
-      "firstPage": 22,
-      "lastPage": 24
+      "sha256": "6c7ec17d0e0649a2f5ace5920543ad7d44b612c3cb655677b09e429eec853a8d",
+      "lines": 102,
+      "firstPage": 23,
+      "lastPage": 26
     },
     {
       "file": "src/ClassicApp.tsx",
       "sha256": "c8bd1a63187785f9e6b0eb4e7e81e2da6f647cc1b780681f5138f948792ce8ab",
       "lines": 156,
-      "firstPage": 25,
-      "lastPage": 28
+      "firstPage": 27,
+      "lastPage": 30
     },
     {
       "file": "src/DecisionCharts.tsx",
       "sha256": "5beb8fd0a1a68a7ffd8402f5d893e025cbbd77326c3dfbebf4867d5199c7b443",
       "lines": 27,
-      "firstPage": 29,
-      "lastPage": 29
+      "firstPage": 31,
+      "lastPage": 31
     },
     {
       "file": "src/SecurityView.tsx",
       "sha256": "dd72494a3a5705573ffd3b1b1fafe79f0447c3e1c5c8e637bf85d081d865349f",
       "lines": 119,
-      "firstPage": 30,
-      "lastPage": 33
+      "firstPage": 32,
+      "lastPage": 35
     },
     {
       "file": "src/branding.ts",
       "sha256": "7a075a3c1d6b24e7f652c8944abe78cf84f004c403659226f4037e701fc04cc7",
       "lines": 5,
-      "firstPage": 34,
-      "lastPage": 34
+      "firstPage": 36,
+      "lastPage": 36
+    },
+    {
+      "file": "src/csv.ts",
+      "sha256": "8d3fe03495533bec192e8502d5e93e8e5e41378c7fb1cac68dbd89429dd28a4a",
+      "lines": 10,
+      "firstPage": 37,
+      "lastPage": 37
     },
     {
       "file": "src/experiments.ts",
       "sha256": "64dfa6e78905d19c3b88dbf6d97efe90ea692f2c61a4e99b9b61668cf803059b",
       "lines": 41,
-      "firstPage": 35,
-      "lastPage": 35
+      "firstPage": 38,
+      "lastPage": 38
     },
     {
       "file": "src/game.ts",
       "sha256": "26eb4f0c62a3b2499584ccbb88305ed9ff285897c93bf7cca47e7beae29d8e70",
       "lines": 191,
-      "firstPage": 36,
-      "lastPage": 38
+      "firstPage": 39,
+      "lastPage": 41
     },
     {
       "file": "src/main.tsx",
       "sha256": "442efd89f112103e58a23e9dd5b9bbd1d541a634f044a7888a190c8a4db1472a",
       "lines": 15,
-      "firstPage": 39,
-      "lastPage": 39
+      "firstPage": 42,
+      "lastPage": 42
     },
     {
       "file": "src/random.ts",
       "sha256": "b736147051a018d2c930713c8c93fb0f6e2f0f5fadf3eab163fdbeef900b41e1",
       "lines": 28,
-      "firstPage": 40,
-      "lastPage": 40
+      "firstPage": 43,
+      "lastPage": 43
     },
     {
       "file": "src/report.ts",
       "sha256": "f61fedc44d088a2f9c62fcccad492b9b781de0a8aee172c541c3c0298750dff8",
       "lines": 59,
-      "firstPage": 41,
-      "lastPage": 42
-    },
-    {
-      "file": "src/security.css",
-      "sha256": "ef50a9b49265cbe19a07b6fe9d170f686d98ea327eb2d6f57c4d21fe93d7f2fc",
-      "lines": 18,
-      "firstPage": 43,
+      "firstPage": 44,
       "lastPage": 45
     },
     {
-      "file": "src/security.ts",
-      "sha256": "d7871961f4458dfe00ea91f8285d6dec6a0a6114c092204dd8d062231f150e24",
-      "lines": 113,
+      "file": "src/security.css",
+      "sha256": "84e734a457c03ea00741eb42ee6264ce854e5f00a379a67a6563c14f5bcd1ba4",
+      "lines": 19,
       "firstPage": 46,
-      "lastPage": 47
+      "lastPage": 48
+    },
+    {
+      "file": "src/security.ts",
+      "sha256": "b24b908ae36da631deaf09cf1babe27adca1b7a328d1e471d0410c54bbb39f86",
+      "lines": 139,
+      "firstPage": 49,
+      "lastPage": 51
     },
     {
       "file": "src/solver-client.ts",
       "sha256": "c6907d7032329bca9772f28fa330d9f46c3da2768190d5a8abe6e399c30583a1",
       "lines": 37,
-      "firstPage": 48,
-      "lastPage": 48
+      "firstPage": 52,
+      "lastPage": 52
     },
     {
       "file": "src/solver-core.ts",
       "sha256": "f853cd584fa8a1bc83c5f0f5549c9a0840fd39f92fdb0ba48c0418434cdd0599",
       "lines": 39,
-      "firstPage": 49,
-      "lastPage": 49
+      "firstPage": 53,
+      "lastPage": 53
     },
     {
       "file": "src/solver.ts",
       "sha256": "d54894d3fdbb16721b0ee6be3c8271700970565002bf5043c8015577eba00235",
       "lines": 14,
-      "firstPage": 50,
-      "lastPage": 50
+      "firstPage": 54,
+      "lastPage": 54
     },
     {
       "file": "src/solver.worker.ts",
       "sha256": "46c41e4503e7abb9a8cfe4ed81a06b817f75700496b6a1df0dfcda2dc02bb401",
       "lines": 16,
-      "firstPage": 51,
-      "lastPage": 51
+      "firstPage": 55,
+      "lastPage": 55
     },
     {
       "file": "src/style.css",
       "sha256": "05e450145e58d3afd6ef69a23c2b5d7b63980a33bd51538f0074f489ca779fbf",
       "lines": 102,
-      "firstPage": 52,
-      "lastPage": 54
+      "firstPage": 56,
+      "lastPage": 58
     },
     {
       "file": "src/ui.tsx",
       "sha256": "34b3bbe306f3dbe9f918add83c6e945113971f430c902644ed996981382615a2",
       "lines": 35,
-      "firstPage": 55,
-      "lastPage": 55
+      "firstPage": 59,
+      "lastPage": 59
     },
     {
       "file": "src/version.ts",
-      "sha256": "51f55dcd4fa94b35aa40572efa2b17b67ad001decefac13ad9c6efaf590d20eb",
+      "sha256": "c6705f041b5ec67259aaefe5e97daa6c7ccc1c220e42a0203b4ba2d4c6aee8b9",
       "lines": 1,
-      "firstPage": 56,
-      "lastPage": 56
+      "firstPage": 60,
+      "lastPage": 60
     },
     {
       "file": "src/vite-env.d.ts",
       "sha256": "d5812e4e9d5ac3b35993b42143282a1d4032a3502bcf3c9aac85c7bb187e694f",
       "lines": 2,
-      "firstPage": 57,
-      "lastPage": 57
+      "firstPage": 61,
+      "lastPage": 61
+    },
+    {
+      "file": "tests/budget-variable.test.mjs",
+      "sha256": "4ee7e3e25ac1c38bd044bb1d54fc2d289aa07a2eb1135c39c45c390c76e2df90",
+      "lines": 52,
+      "firstPage": 62,
+      "lastPage": 62
     },
     {
       "file": "tests/game.test.mjs",
       "sha256": "3afc92b79eaa18d18725f4cefe3f24153173a77fc9174d5bcbfd8f2718eb8dce",
       "lines": 104,
-      "firstPage": 58,
-      "lastPage": 59
+      "firstPage": 63,
+      "lastPage": 64
     },
     {
       "file": "tests/report.test.mjs",
       "sha256": "9df75db38659767b7cc2ea02c83a1746d0c0fecd7b934b774470e5bcfbb486a8",
       "lines": 56,
-      "firstPage": 60,
-      "lastPage": 60
+      "firstPage": 65,
+      "lastPage": 65
     },
     {
       "file": "tests/saddle.test.mjs",
       "sha256": "4f85d572a9caa7d7f004b811d7a10e067e0200506526f12d79f0feab5b34a734",
       "lines": 23,
-      "firstPage": 61,
-      "lastPage": 61
+      "firstPage": 66,
+      "lastPage": 66
     },
     {
       "file": "tests/security.test.mjs",
       "sha256": "5ac89c91633828515ae5d53848688b8abb3bb9c0aaa4b4bde3dc913906c5d3a5",
       "lines": 102,
-      "firstPage": 62,
-      "lastPage": 63
+      "firstPage": 67,
+      "lastPage": 68
     },
     {
       "file": "tsconfig.json",
       "sha256": "56b55683999ce35f13f4600db77a832dc8bc393ee7c35d2f4582a7fcb9f4ac2a",
       "lines": 19,
-      "firstPage": 64,
-      "lastPage": 64
+      "firstPage": 69,
+      "lastPage": 69
     },
     {
       "file": "vite.config.ts",
       "sha256": "83012c74697ec40deb8004626307331eceef25ad5a3d832a6cde048e042ac629",
       "lines": 32,
-      "firstPage": 65,
-      "lastPage": 65
+      "firstPage": 70,
+      "lastPage": 70
     }
   ]
 }

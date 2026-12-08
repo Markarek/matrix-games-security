@@ -29,6 +29,12 @@ const {version}=require('../package.json');
   for(let n=0;n<50;n++){try{assert.equal((await fs.readFile(word)).readUInt32LE(0),0x04034b50);break}catch(e){if(n===49)throw e;await new Promise(r=>setTimeout(r,100))}}
   checks.push('DOCX report is generated offline and uses a native save dialog with a Word filename');
   await page.locator('.workspace:visible input[type=file]').setInputFiles(saved);await page.getByRole('heading',{name:'Распределение средств',exact:true}).waitFor();checks.push('Local JSON export and import work offline');
+  await page.getByRole('button',{name:'Добавить направление',exact:true}).click();
+  await page.getByRole('textbox',{name:'Название направления 5',exact:true}).fill('Фишинг');
+  await page.getByRole('spinbutton',{name:'Фишинг: исходный ущерб',exact:true}).fill('200');
+  await page.getByRole('spinbutton',{name:'Фишинг: эффективность',exact:true}).fill('5');
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.workspace')).find(x=>x.offsetParent!==null)?.querySelector('.metric.accent strong')?.textContent==='150');
+  assert.ok((await page.locator('.workspace:visible .metrics').innerText()).includes('3003 × 5'));checks.push('Adding and naming a fifth direction computes the 3003 by 5 game offline');
   await page.getByRole('button',{name:'Общий решатель',exact:true}).click();await page.getByRole('button',{name:'Загрузить контрольный пример',exact:true}).click();await page.locator('.answer-main strong').waitFor();assert.equal(await page.locator('.answer-main strong').innerText(),'13');checks.push('Original solver works offline');
   assert.deepEqual(await page.getByRole('navigation',{name:'Режимы программы'}).getByRole('button').allTextContents(),['Бюджет защиты','Киберигра','Общий решатель']);assert.equal(await page.getByRole('button',{name:'Для защиты',exact:true}).count(),0);checks.push('Only three modes remain and the removed defense tab is absent offline');
   const windowsBefore=await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().length);

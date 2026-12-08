@@ -8,6 +8,11 @@
     50,
     20
   ],
-  "version": "0.7.2",
+  "dynamicDirections": {
+    "count": 5,
+    "plans": 3003,
+    "worst": 150
+  },
+  "version": "0.8.0",
   "debugging": "loopback only; testing process closed after check"
 }
